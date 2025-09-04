@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<main>
+<div class="productcontent">
+<div class="productspage">
+  <img src="{{ url_for('static', filename='img/' ~ product.idproducts ~ '.jpg') }}" alt="Image">
+</div>
+<div class="productinfo">
+  <h1>{{ product.names }}</h1>
+  <p><b>Weight:</b> {{ product.weight }} kg</p>
+  <p><b>Info:</b> {{ product.moredesc }}</p>
+  <h5>£{{ product.price }}</h5>
+  <div class="product-buttons">
+    <a class="button" href="{{ url_for('frontpage', addWishlist=product.idproducts) }}">Add to Wishlist</a>
+    <a href="{{ url_for('frontpage', addCart=product.idproducts) }}" class="button">Add to cart</a>
+  </div>  
+  <div class="delivery">
+    <img src="{{ url_for('static', filename='img/deliver.jpg') }}" alt="Icon">
+    <p><small>Free delivery within the UK!</small></p>
+  </div>
+</div>
+</div>
+</main>
+
+{% endblock content %}

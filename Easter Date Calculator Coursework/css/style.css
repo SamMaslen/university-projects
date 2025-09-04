@@ -1,0 +1,85 @@
+body {
+  font-family: Arial, sans-serif;
+  font-size: 100%;
+  color: black;
+  margin: 0;
+  height: 100%;
+}
+
+header {
+  background-color: #b573dc;
+  padding: 30px;
+  color: white;
+  height: 80px;
+  text-align: center;
+}
+
+.welcome {
+  height: 50px;
+  text-align: center;
+}
+
+hr.line {
+  height: 1px;
+  color:#bbbbbb;
+  background-color:#bbbbbb;
+  margin-bottom: 30px;
+}
+
+h3 {
+  text-align: center;
+  text-decoration: underline;
+}
+
+div.main {
+  padding: 30px;
+  max-width: 500px;
+  margin: auto;
+}
+
+div.result {
+  padding: 30px;
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
+
+input.year {
+  width: 60px;
+  text-align: left;
+  background-color: #baf5ff;
+  color: black;
+  border: 1px solid #bbbbbb;
+  padding: 6px 12px;
+}
+
+hr.end {
+  height: 1px;
+  color:#bbbbbb;
+  background-color:#bbbbbb;
+}
+
+input[type=submit] {
+  background-color: #bdfcc9;
+  border: 1px solid #bbbbbb;
+  color: black;
+  padding: 6px 12px;
+  text-decoration: none;
+  margin: auto;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+footer {
+  position:fixed;
+  background-color: #b573dc;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  margin-bottom: 0;
+  width: 100%;
+  color: white;
+  text-align: center;
+}

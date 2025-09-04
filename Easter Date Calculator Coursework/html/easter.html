@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title> Easter Date Calculator </title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header>
+  <h1> Easter Date Calculator </h1>
+</header>
+
+<div class="main">
+
+  <p class="welcome"> Welcome! You can use the below form to enter any given year, and it will
+      tell you on which date Easter is in that year: </p>
+
+  <hr class="line">
+
+  <h3> Year </h3>
+
+  <form action="../../cgi-bin/result.py" method="POST">
+    <label for="Year">Enter a year:</label>
+    <input type="number" class="year" id="Year" name="Year" placeholder="YYYY" required="required">
+
+    <hr class="line">
+
+    <h3> Date Format </h3>
+    <p>How would you like the date to be displayed?</p>
+    <label><input type="radio" name="Format" value="Numerically" checked="checked"> Numerically (dd/mm/yy) </label><br>
+    <label><input type="radio" name="Format" value="Verbosely"> Verbosely (e.g. 25<sup>th</sup> November 2020) </label><br>
+    <label><input type="radio" name="Format" value="Both"> Both </label><br>
+
+    <hr class="end">
+
+  <input type="submit" value="Submit">
+  </form>
+</div>
+
+<footer>
+  <p> By Sam Maslen </p>
+</footer>
+
+</body>
+</html>

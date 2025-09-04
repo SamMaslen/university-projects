@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<main>
+<div class="productstitle">
+  <h2>Shopping Cart</h2>
+  {% if totalproducts > 0 %}
+    <h4>Total Products: {{ totalproducts }}</h4>
+    <h4>Total Price:</h4><h4 style="color: green"> £{{ "{:.2f}".format(totalprice) }}</h4>
+  {% endif %}
+</div>
+
+<div class="empty-cart">
+{% if totalproducts == 0 %}
+  <h4>Your shopping cart is empty.</h4>
+  <a href="{{ url_for('frontpage') }}" class="button">Go Shopping</a>
+{% endif %}
+</div>
+
+<div class="shopping-cart">
+{% if totalproducts > 0 %}
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th class="cart-quant" scope="col">Quantity</th>
+        <th class="cart-image" scope="col">Image</th>
+        <th class="cart-item" scope="col">Product Name</th>
+        <th class="cart-buttons" scope="col">Actions</th>
+        <th class="cart-price" scope="col">Price</th>
+      </tr>
+    </thead>
+  {% for cartitem in usercartitems %}
+    <tr>
+      <th scope="row">{{ cartitem.cart.quantity }}</th>
+      <td><img src="{{ url_for('static', filename='img/' ~ cartitem.product.idproducts ~ '.jpg') }}" alt="Image"></td>
+      <td>{{ cartitem.product.names }}</td>
+      <td>
+        <a href="{{ url_for('cart', increase=cartitem.cart.id) }}"><button class="increase-cart">+</button></a>
+        <a href="{{ url_for('cart', decrease=cartitem.cart.id) }}"><button class="decrease-cart">-</button></a>
+        <a href="{{ url_for('cart', remove=cartitem.cart.id) }}"><button class="remove-cart">Remove All</button></a>
+      </td>
+      <td style="color: green"><b>£{{ cartitem.cart.totalprice }}</b></td>
+    </tr>
+  {% endfor %}
+  </table>
+</div>
+
+<div class="cart">
+  <div class="cart-right">
+    <a class="button" href="{{ url_for('cart', removeall=True) }}">Empty Cart</a>
+  </div>
+  <div class="cart-right">
+    <h4>Total Price:</h4><h4 style="color: green"> £{{ "{:.2f}".format(totalprice) }}</h4>
+    <a class="button" href="{{ url_for('checkout', proceed=True, totalprice=totalprice) }}">Check Out</a>
+  </div>
+</div>
+
+{% endif %}
+
+</main>
+
+{% endblock content %}

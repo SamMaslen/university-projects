@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<main>
+
+  <div class="productstitle">
+    <h2>Wishlist</h2>
+    {% if itemsinwishlist.count() > 0 %}
+      <a class="button" href="{{ url_for('wishlist', removeall=True) }}">Empty Wishlist</a>
+    {% endif %}
+  </div>
+
+<div class="empty-cart">
+{% if itemsinwishlist.count() == 0 %}
+  <h4>Your wishlist is empty.</h4>
+  <a href="{{ url_for('frontpage') }}" class="button">Go Shopping</a>
+{% endif %}
+</div>
+
+<div class="shopping-cart">
+  {% if itemsinwishlist.count() > 0 %}
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th class="cart-image" scope="col">Image</th>
+        <th class="cart-item" scope="col">Product Name</th>
+        <th class="cart-buttons" scope="col">Actions</th>
+      </tr>
+    </thead>
+
+    {% for item in itemsinwishlist %}
+      <tr>
+        <td>
+          <a href="{{ url_for('product', product_id=item.idproducts) }}">
+          <img src="{{ url_for('static', filename='img/' ~ item.idproducts ~ '.jpg') }}" alt="Image">
+          </a>
+        </td>
+        <td><b><a class="product-name" href="{{ url_for('product', product_id=item.idproducts) }}">{{ item.names }}</a></b></td>
+        <td>
+          <a href="{{ url_for('wishlist', remove=item.idproducts) }}"><button class="remove-cart">Remove</button></a>
+          <a href="{{ url_for('frontpage', addCart=item.idproducts) }}"><button class="remove-cart">Add to Shopping Cart</button></a>
+        </td>
+      </tr>
+    {% endfor %}
+    </table>
+  </div>
+
+  {% endif %}
+
+
+</main>
+
+{% endblock content %}

@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<main>
+<div class="productstitle">
+  <h2>Products</h2>
+  <div class="dropdown">
+    <button class="dropbtn">Sort</button>
+    <div class="dropdown-content">
+      <a href="{{ url_for('frontpage', query='price-low-to-high') }}">Price: Low to high</a>
+      <a href="{{ url_for('frontpage', query='price-high-to-low') }}">Price: High to low</a>
+      <a href="{{ url_for('frontpage', query='weight-low-to-high') }}">Weight: Low to high</a>
+      <a href="{{ url_for('frontpage', query='weight-high-to-low') }}">Weight: High to low</a>
+    </div>
+  </div>
+</div>
+
+<div class="products">
+  {% for product in products %}
+  <div class="product-card">
+  <div class="product-image">
+    <a href="{{ url_for('product', product_id=product.idproducts) }}">
+      <img src="{{ url_for('static', filename='img/' ~ product.idproducts ~ '.jpg') }}" alt="Image">
+    </a>
+  </div>
+  <div class="product-info">
+  <a class="product-name" href="{{ url_for('product', product_id=product.idproducts) }}">
+    <h4>{{ product.names }}</h4>
+  </a>
+  <p><small>{{ product.descriptions }}</small></p>
+  <p><small><b>Weight:</b> {{ product.weight }} kg</small></p>
+  <h5>£{{ product.price }}</h5>
+  <a class="cart-button" href="{{ url_for('frontpage', addWishlist=product.idproducts) }}">Add to Wishlist</a>
+  <a class="cart-button" href="{{ url_for('frontpage', addCart=product.idproducts) }}">Add to Cart</a>
+  </div>
+  </div>
+  {% endfor %}
+</div>
+</main>
+
+{% endblock content %}

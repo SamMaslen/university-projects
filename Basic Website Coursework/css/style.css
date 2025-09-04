@@ -1,0 +1,184 @@
+body {
+  font-family: Arial, sans-serif;
+  font-size: 100%;
+  color: black;
+  margin: 0;
+  height: 100%;
+}
+
+header {
+  background: #28216A;
+  padding: 30px;
+  color: white;
+  height: 130px;
+}
+
+nav {
+  margin-top: 60px;
+}
+
+nav li {
+  display:inline;
+}
+
+.navlink {
+  text-decoration: none;
+  display: inline-block;
+  width: 10%;
+  text-align: center;
+  line-height: 2;
+}
+
+.navlink:link {
+  color:#7BD8FF;
+}
+
+.navlink:visited {
+  color:#7BD8FF;
+}
+
+.navlink:hover {
+  color:#28216A;
+  background-color:#33FBC0;
+}
+
+.navlink:active {
+  color:#28216A;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  float:left;
+  width:60%;
+  margin-left: 30px;
+}
+
+.references {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  float:left;
+  margin-top: 75px;
+  margin-bottom: 100px;
+  margin-left: 30px;
+  font-size: 90%;
+}
+
+.ref:hover {
+  color:#33FBC0;
+}
+
+.infofig {
+  width:60%;
+  height:100%;
+  overflow:hidden;
+  margin-left: 30px;
+  font-size: 90%;
+}
+
+.infopic {
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: row;
+  float: right;
+  width: 30%;
+  margin-right: 30px;
+  margin-top: 30px;
+  text-align:left;
+}
+
+tr.image {
+  display:block;
+  margin: 10px auto;
+  width: 70%;
+}
+
+.infor {
+  text-align:left;
+  margin: 25px 0;
+}
+
+.theader {
+  text-align: center;
+  margin: 25px 0;
+}
+
+table.info th,
+table.info td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #dddddd;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+li {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+.relevance {
+  margin-left: 30px;
+  margin-right: 30px;
+}
+
+.relevant {
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 30px;
+  margin-bottom: 110px;
+  }
+
+.relevant td {
+  padding: 15px;
+  text-align: center;
+  border: 1px solid #bbbbbb;
+}
+.relevant th {
+  padding: 15px;
+  border: 1px solid #bbbbbb;
+}
+
+.relevant tr:hover {
+  background-color: #f5f5f5;
+}
+
+.relfig {
+  display: flex;
+  flex-direction: column;
+  float: right;
+  width: 30%;
+  margin-right: 30px;
+  margin-top: 80px;
+  text-align:center;
+}
+
+.relpic {
+  width: 100%;
+  height: auto;
+}
+
+td.image {
+  max-width: 30%;
+  object-fit: contain;
+}
+
+footer {
+  position:fixed;
+  background: #28216A;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  margin-bottom: 0;
+  width: 100%;
+  color: white;
+  text-align: center;
+}

@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<main>
+<div class="productstitle">
+  <h2>Checkout</h2>
+  <h4>Total Price:</h4><h4 style="color: green"> £{{ "{:.2f}".format(totalprice) }}</h4>
+</div>
+
+<div class="checkout-form">
+<form method="POST" action="">
+  <div class="checkout-row">
+    <div class="checkout-col">
+      <h3>Billing Address</h3>
+      <label for="name">Full Name</label>
+      <input required type="text" id="name" pattern="[a-zA-Z]*" placeholder="Firstname Surname" class="checkout-left">
+      <label for="address">Address</label>
+      <input required type="text" id="address" placeholder="1 Queen's Road" class="checkout-left">
+      <label for="city">City</label>
+      <input required type="text" id="city" pattern="[a-zA-Z]*" placeholder="Cardiff" class="checkout-left">
+      <div class="checkout-col">
+        <label for="county">County</label>
+        <input required type="text" id="County" pattern="[a-zA-Z]*" placeholder="Glamorgan" class="checkout-left">
+      </div>
+      <div class="checkout-col">
+        <label for="postcode">Postcode</label>
+        <input required type="text" id="postcode" placeholder="CF10 3AT" class="checkout-left">
+      </div>
+    </div>
+
+    <div class="checkout-col">
+      <h3>Payment Info</h3>
+      <div class="checkout-right">
+        <div class="right-row">
+        <label for="card-name">Name on Card</label>
+        <input required type="text" pattern="[a-zA-Z]*" id="card-name" placeholder="Firstname Surname">
+        </div>
+        <img src="{{ url_for('static', filename='img/card-name.jpg') }}" class="card-tip">
+        <div class="right-row">
+        <label for="card-no">Card Number</label>
+        <input required type="text" pattern="\d*" id="card-no" placeholder="1111222233334444" maxlength="16" oninvalid="setCustomValidity('Invalid input! Card number should be 16 digits!')" oninput="setCustomValidity('')">
+        </div>
+        <img src="{{ url_for('static', filename='img/card-number.jpg') }}" class="card-tip">
+        <div class="right-row">
+        <label for="exp-month">Card Expiry</label>
+        <input required type="month" id="exp-month">
+        </div>
+        <img src="{{ url_for('static', filename='img/card-expiry.jpg') }}" class="card-tip">
+        <div class="right-row">
+        <label for="cvc">CVC</label>
+        <input required type="text" pattern="\d*" id="cvc" placeholder="123" maxlength="3">
+        </div>
+        <img src="{{ url_for('static', filename='img/card-cvc.jpg') }}" class="card-tip">
+      </div>
+    </div>
+  </div>
+  <input type="submit" value="Make Payment" class="button">
+</form>
+</div>
+
+</main>
+
+{% endblock content %}
